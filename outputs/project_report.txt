@@ -1,0 +1,16 @@
+AUTOMATED PRODUCT LISTING GENERATOR — LAB REPORT
+
+1. API Integration
+This project uses the OpenAI Python SDK and the Responses API. The API key is loaded securely from an environment variable and is never written directly inside the notebook. Product metadata is used to create a detailed prompt, while the related product image is validated and converted to a Base64 data URL. The prompt and image are then sent together to the vision-capable model. The API returns a structured JSON response containing a product title, description, key features, and SEO keywords.
+
+2. Challenges
+One challenge was preparing the product dataset and ensuring that every image was available and readable. The selected Hugging Face dataset did not include product prices, so repeatable demonstration prices were created for the lab. Other possible problems included invalid image paths, malformed JSON responses, API connection issues, and rate limits. These cases were handled using validation, try/except blocks, and retry logic.
+
+3. Quality of Generated Listings
+The system successfully generated listings for three products: a navy blue men's shirt, blue men's jeans, and a silver women's watch. All three API calls completed successfully. The generated titles were relevant and SEO-friendly, while the descriptions included visible design details and product metadata. Each result also contained a list of key features and relevant SEO keywords.
+
+4. Potential Improvements
+The project could be improved by using real product prices, SKUs, materials, and dimensions from a complete commercial dataset. Multiple images of the same product could also improve visual analysis. Future versions could include automatic review of low-quality listings, platform-specific CSV export, cost tracking, and a simple user interface.
+
+Conclusion
+This project demonstrates how an AI API can automate product listing creation from images and basic metadata. The solution reduces manual writing time, produces consistent output, handles common errors, and saves generated listings in a reusable JSON format.
